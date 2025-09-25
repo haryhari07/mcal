@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "slug": "bmi-calculator",
+    "title": "BMI Calculator",
+    "category": "fitness",
+    "shortDescription": "Compute your Body Mass Index in seconds",
+    "popularityScore": 98,
+    "tags": ["health", "weight", "fitness"]
+  },
+  {
+    "id": 2,
+    "slug": "mortgage-calculator",
+    "title": "Mortgage Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate monthly payments and total interest",
+    "popularityScore": 95,
+    "tags": ["finance", "home", "loan"]
+  },
+  {
+    "id": 3,
+    "slug": "fraction-calculator",
+    "title": "Fraction Calculator",
+    "category": "math",
+    "shortDescription": "Add, subtract, multiply and divide fractions",
+    "popularityScore": 90,
+    "tags": ["math", "education"]
+  },
+  {
+    "id": 4,
+    "slug": "calorie-calculator",
+    "title": "Calorie Calculator",
+    "category": "fitness",
+    "shortDescription": "Find your daily caloric needs based on activity level",
+    "popularityScore": 92,
+    "tags": ["health", "nutrition", "diet"]
+  },
+  {
+    "id": 5,
+    "slug": "compound-interest-calculator",
+    "title": "Compound Interest Calculator",
+    "category": "financial",
+    "shortDescription": "See how your investments grow over time",
+    "popularityScore": 88,
+    "tags": ["finance", "investment", "savings"]
+  },
+  {
+    "id": 6,
+    "slug": "percentage-calculator",
+    "title": "Percentage Calculator",
+    "category": "math",
+    "shortDescription": "Calculate percentages quickly and easily",
+    "popularityScore": 85,
+    "tags": ["math", "basic"]
+  },
+  {
+    "id": 7,
+    "slug": "age-calculator",
+    "title": "Age Calculator",
+    "category": "other",
+    "shortDescription": "Calculate exact age between two dates",
+    "popularityScore": 82,
+    "tags": ["utility", "date"]
+  },
+  {
+    "id": 8,
+    "slug": "tip-calculator",
+    "title": "Tip Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate tips and split bills easily",
+    "popularityScore": 80,
+    "tags": ["finance", "restaurant"]
+  },
+  {
+    "id": 9,
+    "slug": "scientific-calculator",
+    "title": "Scientific Calculator",
+    "category": "math",
+    "shortDescription": "Advanced math functions and calculations",
+    "popularityScore": 78,
+    "tags": ["math", "science", "advanced"]
+  },
+  {
+    "id": 10,
+    "slug": "pregnancy-calculator",
+    "title": "Pregnancy Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculate due date and pregnancy milestones",
+    "popularityScore": 75,
+    "tags": ["health", "pregnancy"]
+  },
+  {
+    "id": 11,
+    "slug": "unit-converter",
+    "title": "Unit Converter",
+    "category": "other",
+    "shortDescription": "Convert between different units of measurement",
+    "popularityScore": 72,
+    "tags": ["utility", "conversion"]
+  },
+  {
+    "id": 12,
+    "slug": "gpa-calculator",
+    "title": "GPA Calculator",
+    "category": "other",
+    "shortDescription": "Calculate your grade point average",
+    "popularityScore": 70,
+    "tags": ["education", "academic"]
+  }
+]
