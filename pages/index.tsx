@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import Fuse from 'fuse.js';
 import { GetStaticProps } from 'next';
+import { FiArrowRight } from 'react-icons/fi';
 import { Calculator, CategoryInfo } from '../types';
 import Header from '../components/Header';
-import Hero from '../components/Hero';
+import CategoryGrid from '../components/CategoryGrid';
 import FeaturedList from '../components/FeaturedList';
 import SiteIntro from '../components/SiteIntro';
 import Footer from '../components/Footer';
@@ -31,27 +33,31 @@ export default function Home({ calculators, categories, popularCalculators }: Ho
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Head>
-        <title>Calculator Hub - Free Online Calculators</title>
-        <meta name="description" content="Fast, free calculators across finance, fitness, math, and more." />
-        <link rel="canonical" href="https://calculatorhub.com" />
-        <meta property="og:title" content="Calculator Hub - Free Online Calculators" />
-        <meta property="og:description" content="Fast, free calculators across finance, fitness, math, and more." />
+        <title>Modern Calculator - Free Online Calculators</title>
+        <meta name="description" content="Free online calculators for math, finance, health, and more. Calculate BMI, mortgage payments, compound interest, and other calculations easily." />
+        <meta property="og:title" content="Modern Calculator - Free Online Calculators" />
+        <meta property="og:description" content="Free online calculators for math, finance, health, and more. Calculate BMI, mortgage payments, compound interest, and other calculations easily." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://calculatorhub.com" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Modern Calculator - Free Online Calculators" />
+        <meta name="twitter:description" content="Free online calculators for math, finance, health, and more. Calculate BMI, mortgage payments, compound interest, and other calculations easily." />
+        <link rel="canonical" href="https://calculatorhub.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'Calculator Hub',
+              name: 'Modern Calculator',
               url: 'https://calculatorhub.com',
+              description: 'Free online calculators for math, finance, health, and more.',
               potentialAction: {
                 '@type': 'SearchAction',
                 target: 'https://calculatorhub.com/search?q={search_term_string}',
-                'query-input': 'required name=search_term_string',
-              },
-            }),
+                'query-input': 'required name=search_term_string'
+              }
+            })
           }}
         />
       </Head>
@@ -59,8 +65,35 @@ export default function Home({ calculators, categories, popularCalculators }: Ho
       <Header searchIndex={searchIndex || undefined} calculators={calculators} />
 
       <main>
-        {/* Hero Section with Categories */}
-        <Hero categories={categories} />
+        {/* Hero Banner - Full Width */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16 mt-16">
+          <div className="container-custom">
+            <div className="text-center px-4">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">Free Online Calculators</h1>
+              <p className="text-xl max-w-3xl mx-auto text-blue-100 mb-8">
+                Fast, accurate calculators for finance, fitness, math and more. No signup required.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <Link href="/all-calculators" className="inline-flex items-center bg-white text-blue-600 hover:bg-gray-100 font-semibold px-6 py-3 rounded-lg transition-all duration-200">
+                  All Calculators
+                </Link>
+                <Link href="/how-it-works" className="inline-flex items-center border border-white text-white hover:bg-white hover:text-blue-600 font-semibold px-6 py-3 rounded-lg transition-all duration-200">
+                  How this works
+                  <FiArrowRight className="ml-2 w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Categories Section */}
+        <section className="py-16 bg-gradient-to-b from-background to-white">
+          <div className="container-custom">
+            <div className="mt-12">
+              <CategoryGrid categories={categories} />
+            </div>
+          </div>
+        </section>
 
         {/* Featured Calculators and Site Intro */}
         <section className="py-16 bg-white">
@@ -100,7 +133,5 @@ export const getStaticProps: GetStaticProps = async () => {
       categories,
       popularCalculators,
     },
-    // Revalidate every 24 hours (in seconds)
-    revalidate: 86400,
   };
 };

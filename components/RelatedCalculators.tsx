@@ -16,10 +16,10 @@ const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
 }) => {
   // Filter out the current calculator and limit to 5 related calculators
   const relatedCalculators = calculators
-    .filter(calc => calc.id !== currentCalculatorId)
+    .filter(calc => calc.slug !== currentCalculatorId)
     .filter(calc => {
       // Get the current calculator
-      const currentCalculator = calculators.find(c => c.id === currentCalculatorId);
+      const currentCalculator = calculators.find(c => c.slug === currentCalculatorId);
       
       // If we can't find the current calculator, just return true (include all)
       if (!currentCalculator) return true;
@@ -38,20 +38,18 @@ const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
 
   return (
     <div className={`${className}`}>
-      <h3 className="text-lg font-semibold mb-3">Related Calculators</h3>
-      <ul className="space-y-2">
+      <div className="space-y-3">
         {relatedCalculators.map(calculator => (
-          <li key={calculator.id} className="border-b border-gray-100 pb-2">
-            <Link 
-              href={`/calculator/${calculator.slug}`}
-              className="flex items-center text-gray-700 hover:text-primary group"
-            >
-              <span className="flex-grow">{calculator.title}</span>
-              <FiArrowRight className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </Link>
-          </li>
+          <Link 
+            key={calculator.id}
+            href={`/calculator/${calculator.slug}`} 
+            className="block p-3 rounded-lg border border-neutral-200 hover:border-primary hover:bg-primary/5 transition-colors"
+          >
+            <div className="font-medium text-neutral-900">{calculator.title}</div>
+            <div className="text-sm text-neutral-600">{calculator.shortDescription}</div>
+          </Link>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

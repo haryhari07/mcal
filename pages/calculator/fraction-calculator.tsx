@@ -1,424 +1,282 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { GetStaticProps } from 'next';
-import { FiHome, FiChevronRight, FiPrinter, FiSave, FiShare2, FiBookmark, FiPlus, FiMinus, FiDivide, FiX, FiTarget } from 'react-icons/fi';
+import { FiPrinter, FiSave, FiShare2, FiBookmark } from 'react-icons/fi';
+import { useAuth } from '../../contexts/AuthContext';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
+import Breadcrumb from '../../components/Breadcrumb';
 import RelatedCalculators from '../../components/RelatedCalculators';
-import FractionChart from '../../components/FractionChart';
+import SavedCalculations, { SavedCalculationsRef } from '../../components/SavedCalculations';
 import { Calculator } from '../../types';
 import calculatorsData from '../../data/calculators.json';
 import { getCategoriesWithCounts } from '../../utils/categories';
 import { getPopularCalculators } from '../../utils/search';
+import { getCalculatorBreadcrumbs } from '../../utils/navigation';
 
-interface FractionCalculatorProps {
-  calculators: Calculator[];
+interface CalculatorProps {
+  calculator: Calculator;
   relatedCalculators: Calculator[];
-  categories: any[];
   popularCalculators: Calculator[];
 }
 
-const FractionCalculator: React.FC<FractionCalculatorProps> = ({ 
-  calculators,
-  relatedCalculators,
-  categories,
-  popularCalculators
-}) => {
-  // State for calculator inputs
-  const [numerator1, setNumerator1] = useState<number>(1);
-  const [denominator1, setDenominator1] = useState<number>(2);
-  const [numerator2, setNumerator2] = useState<number>(1);
-  const [denominator2, setDenominator2] = useState<number>(3);
-  const [operation, setOperation] = useState<string>('add');
+const FractionCalculator = ({ calculator, relatedCalculators, popularCalculators }: CalculatorProps) => {
+  // Auth and router hooks
+  const { user, isAuthenticated } = useAuth();
+  const router = useRouter();
   
-  // State for calculation results
-  const [resultNumerator, setResultNumerator] = useState<number>(0);
-  const [resultDenominator, setResultDenominator] = useState<number>(1);
-  const [simplifiedNumerator, setSimplifiedNumerator] = useState<number>(0);
-  const [simplifiedDenominator, setSimplifiedDenominator] = useState<number>(1);
-  const [decimalResult, setDecimalResult] = useState<number>(0);
-  const [showingResult, setShowingResult] = useState<boolean>(false);
+  // State for calculator inputs - customize these based on calculator type
+  const [value1, setValue1] = useState<number>(10);
+  const [value2, setValue2] = useState<number>(5);
+  const [result, setResult] = useState<number | null>(null);
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
 
-  // Helper function to find GCD (Greatest Common Divisor)
-  const findGCD = (a: number, b: number): number => {
-    return b === 0 ? a : findGCD(b, a % b);
+  // Calculate function - customize this based on calculator logic
+  const handleCalculate = () => {
+    // Replace with actual calculation logic
+    const calculatedResult = value1 + value2;
+    setResult(calculatedResult);
+    setIsCalculated(true);
   };
 
-  // Helper function to find LCM (Least Common Multiple)
-  const findLCM = (a: number, b: number): number => {
-    return (a * b) / findGCD(a, b);
+  // Refs for the result section and saved calculations
+  const resultRef = useRef<HTMLDivElement>(null);
+  const savedCalculationsRef = useRef<SavedCalculationsRef>(null);
+
+  // Handle print, save, and share actions
+  const handlePrint = () => {
+    window.print();
   };
 
-  // Helper function to simplify fractions
-  const simplifyFraction = (numerator: number, denominator: number) => {
-    if (numerator === 0) return { numerator: 0, denominator: 1 };
-    
-    const gcd = Math.abs(findGCD(numerator, denominator));
-    return {
-      numerator: numerator / gcd,
-      denominator: denominator / gcd
-    };
-  };
-
-  // Calculate the result based on inputs
-  const calculateResult = () => {
-    if (denominator1 === 0 || denominator2 === 0) {
-      alert("Denominator cannot be zero");
+  const handleSave = async () => {
+    if (!isCalculated || result === null) {
+      alert('Please calculate first');
       return;
     }
 
-    let num = 0;
-    let denom = 1;
-
-    switch (operation) {
-      case 'add':
-        // a/b + c/d = (ad + bc)/bd
-        denom = denominator1 * denominator2;
-        num = (numerator1 * denominator2) + (numerator2 * denominator1);
-        break;
-      case 'subtract':
-        // a/b - c/d = (ad - bc)/bd
-        denom = denominator1 * denominator2;
-        num = (numerator1 * denominator2) - (numerator2 * denominator1);
-        break;
-      case 'multiply':
-        // a/b * c/d = ac/bd
-        num = numerator1 * numerator2;
-        denom = denominator1 * denominator2;
-        break;
-      case 'divide':
-        // a/b ÷ c/d = ad/bc
-        if (numerator2 === 0) {
-          alert("Cannot divide by zero");
-          return;
-        }
-        num = numerator1 * denominator2;
-        denom = denominator1 * numerator2;
-        break;
+    if (!isAuthenticated) {
+      alert('Please sign in to save calculations');
+      return;
     }
 
-    // Set the raw result
-    setResultNumerator(num);
-    setResultDenominator(denom);
+    try {
+      const calculationData = {
+        type: calculator?.slug || 'calculator',
+        value1,
+        value2,
+        result,
+        timestamp: new Date().toISOString(),
+      };
 
-    // Calculate simplified fraction
-    const simplified = simplifyFraction(num, denom);
-    setSimplifiedNumerator(simplified.numerator);
-    setSimplifiedDenominator(simplified.denominator);
-
-    // Calculate decimal result
-    setDecimalResult(num / denom);
-    
-    // Show results
-    setShowingResult(true);
+      // Save to localStorage for now
+      const savedCalculations = JSON.parse(localStorage.getItem('savedCalculations') || '[]');
+      savedCalculations.push(calculationData);
+      localStorage.setItem('savedCalculations', JSON.stringify(savedCalculations));
+      
+      alert('Calculation saved successfully!');
+      
+      // Refresh saved calculations component
+      if (savedCalculationsRef.current) {
+        savedCalculationsRef.current.refresh();
+      }
+    } catch (error) {
+      console.error('Error saving calculation:', error);
+      alert('Failed to save calculation. Please try again.');
+    }
   };
 
-  // Handle form submission
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    calculateResult();
+  const handleShare = () => {
+    if (isCalculated && result !== null) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('result', result.toString());
+      
+      navigator.clipboard.writeText(url.toString())
+        .then(() => alert('Link copied to clipboard!'))
+        .catch(() => alert('Failed to copy link'));
+    }
+  };
+  
+  // Handle loading a saved calculation
+  const handleLoadSavedCalculation = (calculation: any) => {
+    setValue1(calculation.value1 || 10);
+    setValue2(calculation.value2 || 5);
+    setResult(calculation.result);
+    setIsCalculated(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background">
       <Head>
-        <title>Fraction Calculator - Calculate and Simplify Fractions</title>
-        <meta name="description" content="Use our free fraction calculator to add, subtract, multiply and divide fractions. Get step-by-step solutions and simplified results." />
-        <link rel="icon" href="/favicon.svg" />
+        <title>{calculator?.title || 'Calculator'} - Modern Calculator</title>
+        <meta name="description" content={calculator?.shortDescription || 'Free online calculator tool'} />
+        <link rel="canonical" href={`https://calculatorhub.com/calculator/${calculator?.slug}`} />
       </Head>
 
-      <Header />
+      <Header calculators={calculatorsData as Calculator[]} />
 
-      <main className="flex-grow container mx-auto px-4 py-8">
-        {/* Breadcrumb */}
-        <nav className="flex mb-8 text-sm">
-          <Link href="/" className="flex items-center text-gray-500 hover:text-blue-600">
-            <FiHome className="mr-1" />
-            Home
-          </Link>
-          <FiChevronRight className="mx-2 text-gray-400" />
-          <Link href="/#calculators" className="text-gray-500 hover:text-blue-600">
-            Calculators
-          </Link>
-          <FiChevronRight className="mx-2 text-gray-400" />
-          <span className="text-gray-900 font-medium">Fraction Calculator</span>
-        </nav>
+      <main className="flex-grow pt-24 pb-16">
+        <div className="container-custom">
+          {/* Breadcrumb Navigation */}
+          <Breadcrumb items={getCalculatorBreadcrumbs(calculator?.slug || 'calculator')} />
 
-        {/* Calculator Title */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Fraction Calculator</h1>
-          <p className="text-lg text-gray-600">
-            Perform basic operations with fractions and get simplified results.
-          </p>
-        </div>
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Left Column - Calculator UI */}
+            <div className="w-full lg:w-2/3">
+              <h1 className="text-3xl md:text-4xl font-bold mb-6">{calculator?.title || 'Calculator'}</h1>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Main Content Area - 2/3 width on large screens */}
-          <div className="w-full lg:w-2/3">
-            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-              <h2 className="text-xl font-semibold mb-4">Fraction Operations</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                {/* First Fraction */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    First Fraction
-                  </label>
-                  <div className="flex items-center">
-                    <input
-                      type="number"
-                      value={numerator1}
-                      onChange={(e) => setNumerator1(parseInt(e.target.value) || 0)}
-                      className="w-full p-2 border border-gray-300 rounded-l focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Numerator"
-                    />
-                    <div className="px-2 py-2 bg-gray-100 border-t border-b border-gray-300">
-                      /
-                    </div>
-                    <input
-                      type="number"
-                      value={denominator1}
-                      onChange={(e) => setDenominator1(parseInt(e.target.value) || 1)}
-                      className="w-full p-2 border border-gray-300 rounded-r focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Denominator"
-                      min="1"
-                    />
-                  </div>
+              {/* Calculator Card */}
+              <div className="bg-white rounded-lg shadow-md border border-neutral-200 mb-8 relative">
+                <div className="absolute top-4 right-4">
+                  <button 
+                    onClick={handleSave}
+                    className="text-neutral-400 hover:text-primary transition-colors"
+                    aria-label="Save this calculation"
+                  >
+                    <FiBookmark className="w-5 h-5" />
+                  </button>
                 </div>
 
-                {/* Second Fraction */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Second Fraction
-                  </label>
-                  <div className="flex items-center">
-                    <input
-                      type="number"
-                      value={numerator2}
-                      onChange={(e) => setNumerator2(parseInt(e.target.value) || 0)}
-                      className="w-full p-2 border border-gray-300 rounded-l focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Numerator"
-                    />
-                    <div className="px-2 py-2 bg-gray-100 border-t border-b border-gray-300">
-                      /
+                {/* Calculator Form */}
+                <div className="p-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                        <div>
+                      <label htmlFor="value1" className="block text-sm font-medium text-neutral-700 mb-1">
+                        Value 1
+                      </label>
+                      <input
+                        type="number"
+                        id="value1"
+                        value={value1}
+                        onChange={(e) => setValue1(parseFloat(e.target.value) || 0)}
+                        className="w-full p-2 border border-neutral-300 rounded focus:ring-2 focus:ring-primary focus:border-primary"
+                      />
                     </div>
-                    <input
-                      type="number"
-                      value={denominator2}
-                      onChange={(e) => setDenominator2(parseInt(e.target.value) || 1)}
-                      className="w-full p-2 border border-gray-300 rounded-r focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Denominator"
-                      min="1"
-                    />
+
+                    <div>
+                      <label htmlFor="value2" className="block text-sm font-medium text-neutral-700 mb-1">
+                        Value 2
+                      </label>
+                      <input
+                        type="number"
+                        id="value2"
+                        value={value2}
+                        onChange={(e) => setValue2(parseFloat(e.target.value) || 0)}
+                        className="w-full p-2 border border-neutral-300 rounded focus:ring-2 focus:ring-primary focus:border-primary"
+                      />
+                    </div>
                   </div>
+
+                  {/* Calculate Button */}
+                  <div className="mb-6">
+                    <button
+                      onClick={handleCalculate}
+                      className="w-full btn-primary py-3"
+                    >
+                      Calculate
+                    </button>
+                  </div>
+
+                  {/* Results Panel */}
+                  {isCalculated && result !== null && (
+                    <div ref={resultRef} className="mt-8 p-6 bg-primary-light rounded-lg">
+                      <h3 className="text-xl font-semibold mb-2">Your Result</h3>
+                      <div className="text-3xl font-bold text-primary mb-2">
+                        Result: {result}
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex space-x-4 mt-4">
+                        <button
+                          onClick={handlePrint}
+                          className="flex items-center text-sm text-neutral-600 hover:text-primary transition-colors"
+                        >
+                          <FiPrinter className="mr-1" /> Print
+                        </button>
+                        <button
+                          onClick={handleSave}
+                          className="flex items-center text-sm text-neutral-600 hover:text-primary transition-colors"
+                        >
+                          <FiSave className="mr-1" /> Save
+                        </button>
+                        <button
+                          onClick={handleShare}
+                          className="flex items-center text-sm text-neutral-600 hover:text-primary transition-colors"
+                        >
+                          <FiShare2 className="mr-1" /> Share
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <h2 className="text-xl font-semibold mb-4">Operation</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <button
-                  onClick={() => setOperation('add')}
-                  className={`py-2 px-4 rounded-md ${
-                    operation === 'add' 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                  }`}
-                >
-                  Addition (+)
-                </button>
-                <button
-                  onClick={() => setOperation('subtract')}
-                  className={`py-2 px-4 rounded-md ${
-                    operation === 'subtract' 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                  }`}
-                >
-                  Subtraction (-)
-                </button>
-                <button
-                  onClick={() => setOperation('multiply')}
-                  className={`py-2 px-4 rounded-md ${
-                    operation === 'multiply' 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                  }`}
-                >
-                  Multiplication (×)
-                </button>
-                <button
-                  onClick={() => setOperation('divide')}
-                  className={`py-2 px-4 rounded-md ${
-                    operation === 'divide' 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                  }`}
-                >
-                  Division (÷)
-                </button>
-              </div>
+              {/* Content Area */}
+              <div className="prose max-w-none">
+                <h2>About This Calculator</h2>
+                <p>
+                  {calculator?.shortDescription || 'Perform fraction calculator calculations quickly and accurately.'}
+                </p>
 
-              <button
-                onClick={calculateResult}
-                className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm"
-              >
-                Calculate
-              </button>
+                <h2>How to Use</h2>
+                <ol>
+                  <li>Enter your values in the input fields above</li>
+                  <li>Click the &quot;Calculate&quot; button</li>
+                  <li>View your results in the results panel</li>
+                  <li>Save, print, or share your calculation if needed</li>
+                </ol>
+
+                <h2>Features</h2>
+                <ul>
+                  <li>Easy-to-use interface</li>
+                  <li>Instant calculations</li>
+                  <li>Save calculations for later reference</li>
+                  <li>Print and share functionality</li>
+                  <li>Mobile-friendly design</li>
+                </ul>
+              </div>
             </div>
 
-            {/* Results Section */}
-            {showingResult && (
-              <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-                <h2 className="text-xl font-semibold mb-4 flex items-center">
-                  <FiTarget className="mr-2" /> Fraction Result
-                </h2>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  {/* Result Fraction */}
-                  <div className="bg-blue-50 p-4 rounded-md">
-                    <h3 className="text-sm font-medium text-blue-700 mb-1">Result as Fraction</h3>
-                    <div className="text-2xl font-bold text-blue-700">
-                      {resultNumerator}/{resultDenominator}
-                    </div>
-                    <p className="text-xs text-blue-600 mt-1">
-                      Simplified: {simplifiedNumerator}/{simplifiedDenominator}
-                    </p>
-                  </div>
-                  
-                  {/* Decimal Result */}
-                  <div className="bg-gray-50 p-4 rounded-md">
-                    <h3 className="text-sm font-medium text-gray-500 mb-1">Result as Decimal</h3>
-                    <div className="text-2xl font-bold">
-                      {(simplifiedNumerator / simplifiedDenominator).toFixed(4)}
-                    </div>
-                    <p className="text-xs text-gray-500 mt-1">
-                      Rounded to 4 decimal places
-                    </p>
-                  </div>
-                </div>
-
-                {/* Fraction Chart */}
-                <div className="mt-6">
-                  <h3 className="text-lg font-medium mb-4">Fraction Visualization</h3>
-                  <FractionChart 
-                    numerator1={numerator1}
-                    denominator1={denominator1}
-                    numerator2={numerator2}
-                    denominator2={denominator2}
-                    resultNumerator={simplifiedNumerator}
-                    resultDenominator={simplifiedDenominator}
-                    operation={operation}
+            {/* Right Sidebar */}
+            <div className="w-full lg:w-1/3">
+              <div className="sticky top-24">
+                {/* Related Calculators */}
+                <div className="bg-white rounded-lg shadow-md border border-neutral-200 p-6 mb-6">
+                  <RelatedCalculators 
+                    calculators={relatedCalculators} 
+                    currentCalculatorId={calculator?.slug || 'calculator'} 
                   />
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex space-x-4 mt-6">
-                  <button className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                    <FiPrinter className="mr-1" /> Print
-                  </button>
-                  <button className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                    <FiSave className="mr-1" /> Save
-                  </button>
-                  <button className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                    <FiShare2 className="mr-1" /> Share
-                  </button>
+                {/* Save Calculation */}
+                <div className="bg-white rounded-lg shadow-md border border-neutral-200 p-6 mb-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold">Save Calculation</h3>
+                    <button 
+                      onClick={handleSave}
+                      disabled={!isCalculated}
+                      className={`flex items-center text-sm ${isCalculated ? 'text-primary hover:text-primary-dark' : 'text-neutral-400'}`}
+                    >
+                      <FiBookmark className="mr-1" /> Save
+                    </button>
+                  </div>
+                  <p className="text-sm text-neutral-600 mt-2">
+                    Save your calculation to access it later. Your data is stored locally on your device.
+                  </p>
                 </div>
-              </div>
-            )}
 
-            {/* Educational Content */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-xl font-semibold mb-4">Understanding Fractions</h2>
-              
-              <div className="space-y-4">
-                <p>
-                  A fraction represents a part of a whole. It consists of a numerator (the number above the line) 
-                  and a denominator (the number below the line). The denominator represents the total number of 
-                  equal parts that make up the whole, while the numerator represents how many of those parts are being considered.
-                </p>
-                
-                <h3 className="text-lg font-medium mt-4">Basic Fraction Operations</h3>
-                
-                <div className="space-y-2">
-                  <p><strong>Addition:</strong> To add fractions with the same denominator, add the numerators and keep the denominator the same. To add fractions with different denominators, find a common denominator first.</p>
-                  <p><strong>Subtraction:</strong> To subtract fractions with the same denominator, subtract the numerators and keep the denominator the same. For different denominators, find a common denominator first.</p>
-                  <p><strong>Multiplication:</strong> Multiply the numerators together and the denominators together.</p>
-                  <p><strong>Division:</strong> To divide fractions, multiply the first fraction by the reciprocal of the second fraction (flip the numerator and denominator of the second fraction).</p>
-                </div>
-                
-                <h3 className="text-lg font-medium mt-4">Simplifying Fractions</h3>
-                
-                <p>
-                  A fraction is in its simplest form when the numerator and denominator have no common factors other than 1. 
-                  To simplify a fraction, divide both the numerator and denominator by their greatest common divisor (GCD).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Sidebar - 1/3 width on large screens */}
-          <div className="w-full lg:w-1/3">
-            <div className="sticky top-24">
-              {/* Related Calculators */}
-              <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6">
-                <RelatedCalculators 
-                  calculators={relatedCalculators} 
-                  currentCalculatorId="fraction-calculator" 
+                {/* Saved Calculations */}
+                <SavedCalculations 
+                  ref={savedCalculationsRef}
+                  className="mb-6"
+                  onLoad={handleLoadSavedCalculation}
                 />
-              </div>
 
-              {/* Save Calculation */}
-              <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Save Calculation</h3>
-                  <button 
-                    className="flex items-center text-sm text-blue-600 hover:text-blue-800"
-                  >
-                    <FiBookmark className="mr-1" /> Save
-                  </button>
-                </div>
-                <p className="text-sm text-gray-600 mt-2">
-                  Save your calculation to access it later or track your progress over time.
-                </p>
-              </div>
-
-              {/* Advertisement */}
-              <div className="bg-gradient-to-r from-blue-500 to-blue-700 rounded-lg shadow-md p-6 mb-6 text-white">
-                <h3 className="text-lg font-semibold mb-2">Math Learning Resources</h3>
-                <p className="text-sm mb-4">
-                  Improve your fraction skills with our interactive math tutorials and practice exercises.
-                </p>
-                <button className="bg-white text-blue-600 hover:bg-gray-100 font-medium py-2 px-4 rounded-md text-sm">
-                  Learn More
-                </button>
-              </div>
-
-              {/* Fraction Tips */}
-              <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold mb-4">Fraction Tips</h3>
-                
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-medium">Finding Common Denominators</h4>
-                    <p className="text-sm text-gray-600 mt-1">
-                      The easiest way to find a common denominator is to multiply the denominators together, but the least common multiple (LCM) is more efficient.
-                    </p>
-                  </div>
-                  
-                  <div>
-                    <h4 className="font-medium">Mixed Numbers</h4>
-                    <p className="text-sm text-gray-600 mt-1">
-                      A mixed number consists of a whole number and a fraction. To convert a mixed number to an improper fraction, multiply the whole number by the denominator, add the numerator, and keep the same denominator.
-                    </p>
-                  </div>
-                  
-                  <div>
-                    <h4 className="font-medium">Reciprocals</h4>
-                    <p className="text-sm text-gray-600 mt-1">
-                      The reciprocal of a fraction is found by swapping the numerator and denominator. For example, the reciprocal of 3/4 is 4/3.
-                    </p>
-                  </div>
+                {/* Ad Placeholder */}
+                <div className="bg-neutral-100 rounded-lg p-6 border border-dashed border-neutral-300 flex items-center justify-center">
+                  <p className="text-neutral-500 text-center">Advertisement Placeholder</p>
                 </div>
               </div>
             </div>
@@ -426,29 +284,37 @@ const FractionCalculator: React.FC<FractionCalculatorProps> = ({
         </div>
       </main>
 
-      <Footer categories={categories} popularCalculators={popularCalculators} />
+      <Footer 
+        categories={getCategoriesWithCounts(calculatorsData as Calculator[])} 
+        popularCalculators={popularCalculators.map(calc => ({ 
+          title: calc.title, 
+          slug: calc.slug 
+        }))}
+      />
     </div>
   );
 };
 
 export const getStaticProps: GetStaticProps = async () => {
-  const calculators = calculatorsData;
-  const categories = getCategoriesWithCounts(calculators);
-  const popularCalculators = getPopularCalculators(calculators);
+  const calculators = calculatorsData as Calculator[];
   
-  // Get related calculators (math calculators)
-  const relatedCalculators = calculators.filter(calc => 
-    calc.category === 'Math' || calc.category === 'Finance'
-  ).slice(0, 6);
+  // Get the calculator data - replace 'fraction-calculator' with actual slug
+  const calculator = calculators.find(calc => calc.slug === 'fraction-calculator');
+  
+  // Get related calculators from the same category
+  const relatedCalculators = calculators
+    .filter(calc => calc.category === calculator?.category && calc.slug !== calculator?.slug)
+    .slice(0, 5);
+  
+  // Get popular calculators
+  const popularCalculators = getPopularCalculators(calculators, 5);
 
   return {
     props: {
-      calculators,
+      calculator: calculator || null,
       relatedCalculators,
-      categories,
-      popularCalculators
+      popularCalculators,
     },
-    revalidate: 3600 // Revalidate the data once per hour
   };
 };
 

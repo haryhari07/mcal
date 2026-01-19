@@ -52,7 +52,7 @@ const BMIFormula: React.FC<BMIFormulaProps> = ({ unit, className = '' }) => {
               </div>
             </div>
             <div className="text-sm">
-              <p className="mb-2">Example: For a person weighing 154 lb and 5'9" (69 in) tall:</p>
+              <p className="mb-2">Example: For a person weighing 154 lb and 5&apos;9&quot; (69 in) tall:</p>
               <div className="pl-4">
                 <p>BMI = (154 lb × 703) ÷ (69 in)² = 108,262 ÷ 4,761 = 22.7 kg/m²</p>
               </div>

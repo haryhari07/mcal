@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { calculateMonthlyPayment, formatCurrency } from '../utils/mortgageCalculations';
 
 interface ExtraPaymentResult {
@@ -23,7 +23,7 @@ const MortgageExtraPaymentCalculator: React.FC = () => {
   const [results, setResults] = useState<ExtraPaymentResult | null>(null);
 
   // Calculate the impact of extra payments
-  const calculateExtraPaymentImpact = () => {
+  const calculateExtraPaymentImpact = useCallback(() => {
     // Convert annual interest rate to monthly
     const monthlyRate = interestRate / 100 / 12;
     
@@ -83,12 +83,12 @@ const MortgageExtraPaymentCalculator: React.FC = () => {
       totalInterestWithExtra: totalInterestPaid,
       interestSaved
     });
-  };
+  }, [loanAmount, interestRate, loanTerm, extraPayment, extraPaymentFrequency, startAfterPayment]);
 
   // Calculate results when inputs change
   useEffect(() => {
     calculateExtraPaymentImpact();
-  }, [loanAmount, interestRate, loanTerm, extraPayment, extraPaymentFrequency, startAfterPayment]);
+  }, [calculateExtraPaymentImpact]);
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
@@ -223,7 +223,7 @@ const MortgageExtraPaymentCalculator: React.FC = () => {
                 <p className="font-medium">Key Takeaways:</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                   <li>Making extra payments of {formatCurrency(extraPayment)} {extraPaymentFrequency} will save you {formatCurrency(results.interestSaved)} in interest.</li>
-                  <li>You'll pay off your mortgage {Math.floor(results.monthsSaved / 12)} years and {results.monthsSaved % 12} months earlier.</li>
+                  <li>You&apos;ll pay off your mortgage {Math.floor(results.monthsSaved / 12)} years and {results.monthsSaved % 12} months earlier.</li>
                   <li>The more you pay extra and the earlier you start, the more you save.</li>
                 </ul>
               </div>

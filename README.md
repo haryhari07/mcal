@@ -1,4 +1,4 @@
-# Calculator Hub
+# Modern Calculator
 
 A modern, responsive website for free online calculators across various categories including finance, fitness, math, and more. Built with Next.js and Tailwind CSS.
 

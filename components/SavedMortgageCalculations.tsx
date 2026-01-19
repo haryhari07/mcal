@@ -3,6 +3,7 @@ import { FiTrash2, FiClock } from 'react-icons/fi';
 
 interface SavedCalculation {
   date: string;
+  name?: string;
   loanAmount: number;
   interestRate: number;
   loanTerm: number;
@@ -120,7 +121,7 @@ const SavedMortgageCalculations: React.FC<SavedMortgageCalculationsProps> = ({ o
               </div>
               
               <div className="text-sm font-medium">
-                {formatCurrency(calc.loanAmount)} at {calc.interestRate}% for {calc.loanTerm} years
+                {calc.name || `${formatCurrency(calc.loanAmount)} at ${calc.interestRate}% for ${calc.loanTerm} years`}
               </div>
               
               <div className="text-xs text-gray-600 mt-1">

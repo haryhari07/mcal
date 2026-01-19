@@ -2,7 +2,7 @@ export interface Calculator {
   id: number;
   slug: string;
   title: string;
-  category: 'financial' | 'fitness' | 'math' | 'other';
+  category: 'financial' | 'fitness' | 'health' | 'math' | 'other';
   shortDescription: string;
   popularityScore: number;
   tags: string[];

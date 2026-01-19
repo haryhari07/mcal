@@ -6,7 +6,7 @@
     "category": "fitness",
     "shortDescription": "Compute your Body Mass Index in seconds",
     "popularityScore": 98,
-    "tags": ["health", "weight", "fitness"]
+    "tags": ["bmi", "weight", "body", "fitness"]
   },
   {
     "id": 2,
@@ -33,7 +33,7 @@
     "category": "fitness",
     "shortDescription": "Find your daily caloric needs based on activity level",
     "popularityScore": 92,
-    "tags": ["health", "nutrition", "diet"]
+    "tags": ["nutrition", "diet", "calories"]
   },
   {
     "id": 5,
@@ -71,6 +71,37 @@
     "popularityScore": 80,
     "tags": ["finance", "restaurant"]
   },
+
+  
+  
+  {
+    "id": 15,
+    "slug": "tax-calculator",
+    "title": "Income Tax Calculator",
+    "category": "financial",
+    "shortDescription": "Estimate your income tax liability",
+    "popularityScore": 84,
+    "tags": ["finance", "tax", "income"]
+  },
+  
+  {
+    "id": 17,
+    "slug": "currency-converter",
+    "title": "Currency Converter",
+    "category": "financial",
+    "shortDescription": "Convert between different currencies",
+    "popularityScore": 82,
+    "tags": ["finance", "currency", "international"]
+  },
+  {
+    "id": 18,
+    "slug": "inflation-calculator",
+    "title": "Inflation Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate the impact of inflation on purchasing power",
+    "popularityScore": 81,
+    "tags": ["finance", "inflation", "economics"]
+  },
   {
     "id": 9,
     "slug": "scientific-calculator",
@@ -80,15 +111,7 @@
     "popularityScore": 78,
     "tags": ["math", "science", "advanced"]
   },
-  {
-    "id": 10,
-    "slug": "pregnancy-calculator",
-    "title": "Pregnancy Calculator",
-    "category": "fitness",
-    "shortDescription": "Calculate due date and pregnancy milestones",
-    "popularityScore": 75,
-    "tags": ["health", "pregnancy"]
-  },
+
   {
     "id": 11,
     "slug": "unit-converter",
@@ -106,5 +129,959 @@
     "shortDescription": "Calculate your grade point average",
     "popularityScore": 70,
     "tags": ["education", "academic"]
+  },
+  {
+    "id": 19,
+    "slug": "sip-calculator",
+    "title": "SIP Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate returns on Systematic Investment Plans",
+    "popularityScore": 94,
+    "tags": ["finance", "investment", "mutual-funds", "sip"]
+  },
+  {
+    "id": 20,
+    "slug": "lump-sum-calculator",
+    "title": "Lump Sum Investment Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate returns on one-time investments",
+    "popularityScore": 89,
+    "tags": ["finance", "investment", "mutual-funds"]
+  },
+  {
+    "id": 21,
+    "slug": "fd-rd-calculator",
+    "title": "FD/RD Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate Fixed Deposit and Recurring Deposit returns",
+    "popularityScore": 91,
+    "tags": ["finance", "deposit", "savings"]
+  },
+  {
+    "id": 22,
+    "slug": "cagr-calculator",
+    "title": "CAGR Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate Compound Annual Growth Rate",
+    "popularityScore": 86,
+    "tags": ["finance", "investment", "growth-rate"]
+  },
+  {
+    "id": 23,
+    "slug": "goal-planner-calculator",
+    "title": "Financial Goal Planner",
+    "category": "financial",
+    "shortDescription": "Plan investments to achieve financial goals",
+    "popularityScore": 88,
+    "tags": ["finance", "planning", "goals"]
+  },
+  {
+    "id": 24,
+    "slug": "inflation-adjusted-calculator",
+    "title": "Inflation-Adjusted Returns Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate real returns adjusted for inflation",
+    "popularityScore": 83,
+    "tags": ["finance", "inflation", "real-returns"]
+  },
+  {
+    "id": 25,
+    "slug": "swp-calculator",
+    "title": "SWP Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate Systematic Withdrawal Plan returns",
+    "popularityScore": 85,
+    "tags": ["finance", "withdrawal", "retirement"]
+  },
+  {
+    "id": 26,
+    "slug": "nps-pension-calculator",
+    "title": "NPS/Pension Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate National Pension System returns",
+    "popularityScore": 87,
+    "tags": ["finance", "pension", "retirement", "nps"]
+  },
+  {
+    "id": 27,
+    "slug": "roi-calculator",
+    "title": "ROI Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate Return on Investment percentage",
+    "popularityScore": 84,
+    "tags": ["finance", "roi", "profit"]
+  },
+  {
+    "id": 28,
+    "slug": "loan-vs-investment-calculator",
+    "title": "Loan vs Investment Calculator",
+    "category": "financial",
+    "shortDescription": "Compare taking a loan vs investing the same amount",
+    "popularityScore": 85,
+    "tags": ["finance", "loan", "investment", "comparison", "mortgage", "opportunity-cost"]
+  },
+  {
+    "id": 29,
+    "slug": "emi-calculator",
+    "title": "EMI Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate EMI for home, car, and personal loans",
+    "popularityScore": 90,
+    "tags": ["finance", "loan", "emi", "mortgage", "home", "car", "personal"]
+  },
+  {
+    "id": 30,
+    "slug": "income-tax-calculator",
+    "title": "Income Tax Calculator",
+    "category": "financial",
+    "shortDescription": "Calculate income tax for India, USA, UK, Canada, and Australia",
+    "popularityScore": 94,
+    "tags": ["finance", "tax", "income", "india", "usa", "uk", "canada", "australia", "deductions"]
+  },
+  {
+    "id": 31,
+    "slug": "water-intake-calculator",
+    "title": "Water Intake Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculate your daily water intake needs based on personal factors",
+    "popularityScore": 85,
+    "tags": ["health", "hydration", "water", "fitness", "wellness"]
+  },
+  {
+    "id": 32,
+    "slug": "body-fat-percentage-calculator",
+    "title": "Body Fat Percentage Calculator",
+    "category": "fitness",
+    "shortDescription": "Estimates actual body fat level using measurements (waist, hip, neck, etc.)",
+    "popularityScore": 88,
+    "tags": ["body", "fitness", "body-fat", "measurements", "weight"]
+  },
+  {
+    "id": 33,
+    "slug": "ideal-weight-calculator",
+    "title": "Ideal Weight Calculator",
+    "category": "fitness",
+    "shortDescription": "Suggests healthy weight range based on height, gender, and frame size",
+    "popularityScore": 90,
+    "tags": ["weight", "fitness", "body", "ideal", "bmi"]
+  },
+  {
+    "id": 34,
+    "slug": "waist-to-hip-ratio-calculator",
+    "title": "Waist-to-Hip Ratio Calculator",
+    "category": "fitness",
+    "shortDescription": "Indicates fat distribution and potential health risks",
+    "popularityScore": 82,
+    "tags": ["body", "fitness", "waist", "hip", "ratio"]
+  },
+  {
+    "id": 35,
+    "slug": "waist-to-height-ratio-calculator",
+    "title": "Waist-to-Height Ratio Calculator",
+    "category": "fitness",
+    "shortDescription": "Determines body shape health risk — more accurate than BMI sometimes",
+    "popularityScore": 84,
+    "tags": ["body", "fitness", "waist", "height", "ratio"]
+  },
+  {
+    "id": 36,
+    "slug": "lean-body-mass-calculator",
+    "title": "Lean Body Mass Calculator",
+    "category": "fitness",
+    "shortDescription": "Estimates muscle mass and non-fat body components",
+    "popularityScore": 86,
+    "tags": ["body", "fitness", "muscle", "lean-mass", "weight"]
+  },
+  {
+    "id": 37,
+    "slug": "body-surface-area-calculator",
+    "title": "Body Surface Area (BSA) Calculator",
+    "category": "fitness",
+    "shortDescription": "Commonly used in medical and fitness fields for precise metabolic and dosage calculations",
+    "popularityScore": 78,
+    "tags": ["body", "fitness", "medical", "bsa", "surface-area"]
+  },
+  {
+    "id": 38,
+    "slug": "bmr-calculator",
+    "title": "BMR Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculates calories your body burns at rest",
+    "popularityScore": 89,
+    "tags": ["nutrition", "bmr", "calories", "metabolism", "fitness"]
+  },
+  {
+    "id": 39,
+    "slug": "tdee-calculator",
+    "title": "TDEE Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculates total calories burned in a day based on activity level",
+    "popularityScore": 87,
+    "tags": ["nutrition", "tdee", "calories", "activity", "fitness"]
+  },
+  {
+    "id": 40,
+    "slug": "macro-calculator",
+    "title": "Macro Calculator",
+    "category": "fitness",
+    "shortDescription": "Divides daily calorie needs into protein, carbs, and fat ratios",
+    "popularityScore": 85,
+    "tags": ["nutrition", "macros", "protein", "carbs", "fat", "diet"]
+  },
+  {
+    "id": 41,
+    "slug": "protein-calculator",
+    "title": "Protein Intake Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculates required protein intake for goals (muscle gain, maintenance, or fat loss)",
+    "popularityScore": 83,
+    "tags": ["nutrition", "protein", "muscle", "diet", "fitness"]
+  },
+  {
+    "id": 42,
+    "slug": "fiber-carb-calculator",
+    "title": "Fiber & Carb Intake Calculator",
+    "category": "fitness",
+    "shortDescription": "Estimates ideal carb and fiber intake per day",
+    "popularityScore": 81,
+    "tags": ["nutrition", "fiber", "carbs", "diet"]
+  },
+  {
+    "id": 43,
+    "slug": "meal-planner-calculator",
+    "title": "Meal Planner Calculator",
+    "category": "fitness",
+    "shortDescription": "Helps plan meals to meet calorie and macro goals",
+    "popularityScore": 86,
+    "tags": ["nutrition", "meal-planning", "calories", "macros", "diet"]
+  },
+  {
+    "id": 44,
+    "slug": "keto-calculator",
+    "title": "Keto Calculator",
+    "category": "fitness",
+    "shortDescription": "For people following ketogenic or low-carb diets — calculates ideal macro ratios",
+    "popularityScore": 84,
+    "tags": ["nutrition", "keto", "low-carb", "macros", "diet"]
+  },
+  {
+    "id": 45,
+    "slug": "sleep-calculator",
+    "title": "Sleep Calculator",
+    "category": "health",
+    "shortDescription": "Suggests optimal sleep duration and bedtime/wake-up schedules",
+    "popularityScore": 88,
+    "tags": ["health", "sleep", "wellness", "recovery", "schedule"]
+  },
+  {
+    "id": 46,
+    "slug": "heart-rate-zone-calculator",
+    "title": "Heart Rate Zone Calculator",
+    "category": "health",
+    "shortDescription": "Determines target heart rate zones for fat-burning or cardio training",
+    "popularityScore": 87,
+    "tags": ["health", "heart-rate", "cardio", "training", "zones"]
+  },
+  {
+    "id": 47,
+    "slug": "blood-pressure-range-checker",
+    "title": "Blood Pressure Range Checker",
+    "category": "health",
+    "shortDescription": "Helps users check healthy blood pressure ranges (informational only)",
+    "popularityScore": 85,
+    "tags": ["health", "blood-pressure", "wellness", "monitoring", "ranges"]
+  },
+  {
+    "id": 48,
+    "slug": "body-temperature-pulse-tracker",
+    "title": "Body Temperature & Pulse Tracker",
+    "category": "health",
+    "shortDescription": "Monitors overall wellness indicators",
+    "popularityScore": 83,
+    "tags": ["health", "temperature", "pulse", "wellness", "monitoring"]
+  },
+  {
+    "id": 49,
+    "slug": "stress-level-recovery-calculator",
+    "title": "Stress Level / Recovery Calculator",
+    "category": "health",
+    "shortDescription": "Based on heart rate or questionnaire — gives stress balance score",
+    "popularityScore": 86,
+    "tags": ["health", "stress", "recovery", "wellness", "mental-health"]
+  },
+  {
+    "id": 50,
+    "slug": "life-expectancy-health-risk-calculator",
+    "title": "Life Expectancy / Health Risk Calculator",
+    "category": "health",
+    "shortDescription": "Gives estimated longevity or health risk score based on habits",
+    "popularityScore": 89,
+    "tags": ["health", "longevity", "risk-assessment", "lifestyle", "wellness"]
+  },
+  {
+    "id": 51,
+    "slug": "pregnancy-ovulation-fertility-calculator",
+    "title": "Pregnancy / Ovulation / Fertility Calculator",
+    "category": "fitness",
+    "shortDescription": "Calculate ovulation dates, fertility windows, and pregnancy due dates",
+    "popularityScore": 92,
+    "tags": ["pregnancy", "fertility", "ovulation", "women-health", "conception"]
+  },
+  {
+    "id": 52,
+    "slug": "child-growth-height-predictor",
+    "title": "Child Growth & Height Predictor",
+    "category": "fitness",
+    "shortDescription": "Calculates expected child height based on parents' heights",
+    "popularityScore": 85,
+    "tags": ["child-growth", "height", "genetics", "development", "pediatric"]
+  },
+  {
+    "id": 53,
+    "slug": "calorie-to-exercise-converter",
+    "title": "Calorie-to-Exercise Converter",
+    "category": "fitness",
+    "shortDescription": "Shows how long you must run/walk to burn certain calories",
+    "popularityScore": 88,
+    "tags": ["calories", "exercise", "fitness", "workout", "burn"]
+  },
+  {
+    "id": 54,
+    "slug": "health-age-biological-age-calculator",
+    "title": "Health Age / Biological Age Calculator",
+    "category": "health",
+    "shortDescription": "Compares actual age vs lifestyle-adjusted health age",
+    "popularityScore": 90,
+    "tags": ["health", "biological-age", "lifestyle", "longevity", "wellness"]
+  },
+  {
+    "id": 55,
+    "slug": "body-composition-progress-tracker",
+    "title": "Body Composition Progress Tracker",
+    "category": "fitness",
+    "shortDescription": "Displays improvement trends in weight, fat, and muscle over time",
+    "popularityScore": 87,
+    "tags": ["body-composition", "progress", "tracking", "fitness", "muscle"]
+  },
+  {
+    "id": 56,
+    "slug": "basic-arithmetic-calculator",
+    "title": "Basic Arithmetic Calculator",
+    "category": "math",
+    "shortDescription": "Performs addition, subtraction, multiplication, and division",
+    "popularityScore": 95,
+    "tags": ["math", "basic", "arithmetic", "addition", "subtraction", "multiplication", "division"]
+  },
+  {
+    "id": 57,
+    "slug": "decimal-fraction-converter",
+    "title": "Decimal to Fraction Converter",
+    "category": "math",
+    "shortDescription": "Converts between fractions and decimals with step-by-step results",
+    "popularityScore": 88,
+    "tags": ["math", "conversion", "decimal", "fraction", "basic"]
+  },
+  {
+    "id": 58,
+    "slug": "square-root-calculator",
+    "title": "Square Root & Power Calculator",
+    "category": "math",
+    "shortDescription": "Calculate squares, square roots, cubes, cube roots and other powers",
+    "popularityScore": 90,
+    "tags": ["math", "square", "root", "cube", "power", "exponent"]
+  },
+  {
+    "id": 59,
+    "slug": "average-calculator",
+    "title": "Average Calculator (Mean, Median, Mode)",
+    "category": "math",
+    "shortDescription": "Calculate mean, median, mode and other statistical averages",
+    "popularityScore": 92,
+    "tags": ["math", "statistics", "average", "mean", "median", "mode"]
+  },
+  {
+    "id": 60,
+    "slug": "ratio-calculator",
+    "title": "Ratio Calculator",
+    "category": "math",
+    "shortDescription": "Find missing numbers, simplify ratios, and solve proportion problems",
+    "popularityScore": 85,
+    "tags": ["math", "ratio", "proportion", "basic"]
+  },
+  {
+    "id": 61,
+    "slug": "rounding-calculator",
+    "title": "Rounding Calculator",
+    "category": "math",
+    "shortDescription": "Round numbers to specific decimal places or significant figures",
+    "popularityScore": 83,
+    "tags": ["math", "rounding", "decimal", "significant-figures", "basic"]
+  },
+  {
+    "id": 62,
+    "slug": "factorial-calculator",
+    "title": "Factorial Calculator",
+    "category": "math",
+    "shortDescription": "Calculate factorials (n!) for math, statistics, and combinatorics",
+    "popularityScore": 87,
+    "tags": ["math", "factorial", "combinatorics", "statistics"]
+  },
+  {
+    "id": 63,
+    "slug": "linear-equation-solver",
+    "title": "Linear Equation Solver",
+    "category": "math",
+    "shortDescription": "Solve linear equations in one or multiple variables with step-by-step solutions",
+    "popularityScore": 91,
+    "tags": ["math", "algebra", "linear", "equation", "solver"]
+  },
+  {
+    "id": 64,
+    "slug": "quadratic-equation-calculator",
+    "title": "Quadratic Equation Calculator",
+    "category": "math",
+    "shortDescription": "Find roots (real or complex) of quadratic equations using various methods",
+    "popularityScore": 89,
+    "tags": ["math", "algebra", "quadratic", "equation", "roots"]
+  },
+  {
+    "id": 65,
+    "slug": "system-equations-solver",
+    "title": "System of Equations Solver",
+    "category": "math",
+    "shortDescription": "Solve systems of equations using substitution, elimination, or matrix methods",
+    "popularityScore": 86,
+    "tags": ["math", "algebra", "system", "equations", "solver"]
+  },
+  {
+    "id": 66,
+    "slug": "inequality-solver",
+    "title": "Inequality Solver",
+    "category": "math",
+    "shortDescription": "Solve inequalities and plot solution ranges on number line",
+    "popularityScore": 84,
+    "tags": ["math", "algebra", "inequality", "solver", "range"]
+  },
+  {
+    "id": 67,
+    "slug": "exponential-logarithmic-calculator",
+    "title": "Exponential & Logarithmic Calculator",
+    "category": "math",
+    "shortDescription": "Solve expressions with exponents, logarithms, and exponential functions",
+    "popularityScore": 82,
+    "tags": ["math", "algebra", "exponential", "logarithm", "advanced"]
+  },
+  {
+    "id": 68,
+    "slug": "polynomial-calculator",
+    "title": "Polynomial Calculator",
+    "category": "math",
+    "shortDescription": "Perform operations and factorization on polynomials",
+    "popularityScore": 80,
+    "tags": ["math", "algebra", "polynomial", "factorization", "operations"]
+  },
+  {
+    "id": 69,
+    "slug": "absolute-value-calculator",
+    "title": "Absolute Value Calculator",
+    "category": "math",
+    "shortDescription": "Calculate absolute values and solve absolute value equations",
+    "popularityScore": 78,
+    "tags": ["math", "algebra", "absolute-value", "equations"]
+  },
+  {
+    "id": 70,
+    "slug": "expression-simplifier",
+    "title": "Expression Simplifier",
+    "category": "math",
+    "shortDescription": "Simplify algebraic expressions, fractions, and complex mathematical expressions",
+    "popularityScore": 85,
+    "tags": ["math", "algebra", "simplify", "expression", "fractions"]
+  },
+  {
+    "id": 71,
+    "slug": "matrix-calculator",
+    "title": "Matrix Calculator",
+    "category": "math",
+    "shortDescription": "Perform matrix operations: addition, multiplication, determinant, inverse",
+    "popularityScore": 83,
+    "tags": ["math", "algebra", "matrix", "linear-algebra", "operations"]
+  },
+  {
+    "id": 72,
+    "slug": "area-perimeter-calculator",
+    "title": "Area & Perimeter Calculator",
+    "category": "math",
+    "shortDescription": "Calculate area and perimeter for squares, rectangles, circles, triangles, and more",
+    "popularityScore": 94,
+    "tags": ["math", "geometry", "area", "perimeter", "shapes"]
+  },
+  {
+    "id": 73,
+    "slug": "volume-surface-area-calculator",
+    "title": "Volume & Surface Area Calculator",
+    "category": "math",
+    "shortDescription": "Calculate volume and surface area for 3D shapes: sphere, cylinder, cone, cube, prism",
+    "popularityScore": 92,
+    "tags": ["math", "geometry", "volume", "surface-area", "3d-shapes"]
+  },
+  {
+    "id": 74,
+    "slug": "triangle-calculator",
+    "title": "Triangle Calculator",
+    "category": "math",
+    "shortDescription": "Solve triangles using SSS, SAS, ASA, AAS methods with angles and sides",
+    "popularityScore": 90,
+    "tags": ["math", "geometry", "triangle", "trigonometry", "angles"]
+  },
+  {
+    "id": 75,
+    "slug": "pythagorean-theorem-calculator",
+    "title": "Pythagorean Theorem Calculator",
+    "category": "math",
+    "shortDescription": "Find hypotenuse or sides of right triangles using a² + b² = c²",
+    "popularityScore": 88,
+    "tags": ["math", "geometry", "pythagorean", "triangle", "right-triangle"]
+  },
+  {
+    "id": 76,
+    "slug": "circle-calculator",
+    "title": "Circle Calculator",
+    "category": "math",
+    "shortDescription": "Calculate area, circumference, diameter, radius, arc length, and sector area",
+    "popularityScore": 89,
+    "tags": ["math", "geometry", "circle", "circumference", "area"]
+  },
+  {
+    "id": 77,
+    "slug": "coordinate-geometry-calculator",
+    "title": "Coordinate Geometry Calculator",
+    "category": "math",
+    "shortDescription": "Find distance, midpoint, slope, line equations, and coordinate relationships",
+    "popularityScore": 85,
+    "tags": ["math", "geometry", "coordinate", "distance", "slope", "midpoint"]
+  },
+  {
+    "id": 78,
+    "slug": "trigonometric-calculator",
+    "title": "Trigonometric Calculator",
+    "category": "math",
+    "shortDescription": "Calculate sin, cos, tan, cot, sec, csc, and their inverse functions",
+    "popularityScore": 87,
+    "tags": ["math", "trigonometry", "sin", "cos", "tan", "inverse"]
+  },
+  {
+    "id": 79,
+    "slug": "angle-converter",
+    "title": "Angle Converter",
+    "category": "math",
+    "shortDescription": "Convert between degrees, radians, and gradians with precision",
+    "popularityScore": 82,
+    "tags": ["math", "geometry", "angle", "conversion", "degrees", "radians"]
+  },
+  {
+    "id": 80,
+    "slug": "polygon-calculator",
+    "title": "Polygon Calculator",
+    "category": "math",
+    "shortDescription": "Calculate interior/exterior angles, perimeter, and area of regular polygons",
+    "popularityScore": 84,
+    "tags": ["math", "geometry", "polygon", "angles", "regular-polygon"]
+  },
+  {
+    "id": 81,
+    "slug": "standard-deviation-calculator",
+    "title": "Standard Deviation & Variance Calculator",
+    "category": "math",
+    "shortDescription": "Calculate standard deviation, variance, and data spread for statistical analysis",
+    "popularityScore": 91,
+    "tags": ["math", "statistics", "standard-deviation", "variance", "data-analysis"]
+  },
+  {
+    "id": 82,
+    "slug": "probability-calculator",
+    "title": "Probability Calculator",
+    "category": "math",
+    "shortDescription": "Calculate probabilities of single and multiple events with various distributions",
+    "popularityScore": 89,
+    "tags": ["math", "statistics", "probability", "events", "distributions"]
+  },
+  {
+    "id": 83,
+    "slug": "permutation-combination-calculator",
+    "title": "Permutation & Combination Calculator",
+    "category": "math",
+    "shortDescription": "Calculate nPr and nCr for arrangement and selection problems",
+    "popularityScore": 87,
+    "tags": ["math", "statistics", "permutation", "combination", "nPr", "nCr"]
+  },
+  {
+    "id": 84,
+    "slug": "z-score-calculator",
+    "title": "Z-Score & T-Score Calculator",
+    "category": "math",
+    "shortDescription": "Calculate z-scores and t-scores for normal distribution and hypothesis testing",
+    "popularityScore": 85,
+    "tags": ["math", "statistics", "z-score", "t-score", "normal-distribution"]
+  },
+  {
+    "id": 85,
+    "slug": "correlation-regression-calculator",
+    "title": "Correlation & Regression Calculator",
+    "category": "math",
+    "shortDescription": "Find correlation coefficients and linear regression relationships between datasets",
+    "popularityScore": 83,
+    "tags": ["math", "statistics", "correlation", "regression", "linear-regression"]
+  },
+  {
+    "id": 86,
+    "slug": "integral-derivative-calculator",
+    "title": "Integral & Derivative Calculator",
+    "category": "math",
+    "shortDescription": "Perform symbolic differentiation and integration for calculus problems",
+    "popularityScore": 88,
+    "tags": ["math", "calculus", "integral", "derivative", "symbolic"]
+  },
+  {
+    "id": 87,
+    "slug": "limit-calculator",
+    "title": "Limit & Continuity Calculator",
+    "category": "math",
+    "shortDescription": "Calculate limits of functions and analyze continuity at specific points",
+    "popularityScore": 82,
+    "tags": ["math", "calculus", "limit", "continuity", "functions"]
+  },
+  {
+    "id": 88,
+    "slug": "matrix-advanced-calculator",
+    "title": "Advanced Matrix Calculator",
+    "category": "math",
+    "shortDescription": "Calculate matrix determinant, inverse, eigenvalues, and eigenvectors",
+    "popularityScore": 80,
+    "tags": ["math", "linear-algebra", "matrix", "eigenvalue", "eigenvector", "determinant"]
+  },
+  {
+    "id": 89,
+    "slug": "number-base-converter",
+    "title": "Number Base Converter",
+    "category": "math",
+    "shortDescription": "Convert between binary, octal, decimal, and hexadecimal number systems",
+    "popularityScore": 86,
+    "tags": ["math", "conversion", "binary", "octal", "decimal", "hexadecimal"]
+  },
+  {
+    "id": 90,
+    "slug": "roman-numeral-converter",
+    "title": "Roman Numeral Converter",
+    "category": "math",
+    "shortDescription": "Convert between Arabic numbers and Roman numerals with validation",
+    "popularityScore": 84,
+    "tags": ["math", "conversion", "roman", "numerals", "history"]
+  },
+  {
+    "id": 91,
+    "slug": "scientific-notation-converter",
+    "title": "Scientific Notation Converter",
+    "category": "math",
+    "shortDescription": "Convert large and small numbers to and from scientific notation",
+    "popularityScore": 82,
+    "tags": ["math", "conversion", "scientific-notation", "exponent"]
+  },
+  {
+    "id": 92,
+    "slug": "prime-number-checker",
+    "title": "Prime Number Checker & Generator",
+    "category": "math",
+    "shortDescription": "Check if numbers are prime and generate lists of prime numbers",
+    "popularityScore": 85,
+    "tags": ["math", "prime", "number-theory", "generator"]
+  },
+  {
+    "id": 93,
+    "slug": "lcm-gcd-calculator",
+    "title": "LCM & GCD Calculator",
+    "category": "math",
+    "shortDescription": "Find Least Common Multiple and Greatest Common Divisor of numbers",
+    "popularityScore": 88,
+    "tags": ["math", "lcm", "gcd", "hcf", "number-theory"]
+  },
+  {
+    "id": 94,
+    "slug": "modulo-calculator",
+    "title": "Modulo Calculator",
+    "category": "math",
+    "shortDescription": "Perform modular arithmetic operations and find remainders",
+    "popularityScore": 79,
+    "tags": ["math", "modulo", "remainder", "arithmetic"]
+  },
+  {
+    "id": 95,
+    "slug": "percentage-difference-calculator",
+    "title": "Percentage Difference Calculator",
+    "category": "math",
+    "shortDescription": "Calculate percentage difference and percentage change between values",
+    "popularityScore": 90,
+    "tags": ["math", "percentage", "difference", "change", "comparison"]
+  },
+  {
+    "id": 96,
+    "slug": "time-date-calculator",
+    "title": "Time & Date Math Calculator",
+    "category": "math",
+    "shortDescription": "Add/subtract time durations and find differences between dates",
+    "popularityScore": 87,
+    "tags": ["math", "time", "date", "duration", "calculation"]
+  },
+  {
+    "id": 97,
+    "slug": "exponent-power-calculator",
+    "title": "Exponent & Power Calculator",
+    "category": "math",
+    "shortDescription": "Calculate results for x^n expressions and complex exponential operations",
+    "popularityScore": 83,
+    "tags": ["math", "exponent", "power", "exponential", "calculation"]
+  },
+  {
+    "id": 98,
+    "slug": "temperature-converter",
+    "title": "Temperature Converter",
+    "category": "other",
+    "shortDescription": "Convert between Celsius, Fahrenheit, Kelvin, and Rankine temperature scales",
+    "popularityScore": 88,
+    "tags": ["conversion", "temperature", "celsius", "fahrenheit", "kelvin", "utility"]
+  },
+  {
+    "id": 99,
+    "slug": "length-converter",
+    "title": "Length & Distance Converter",
+    "category": "other",
+    "shortDescription": "Convert between meters, feet, inches, kilometers, miles, and other length units",
+    "popularityScore": 85,
+    "tags": ["conversion", "length", "distance", "measurement", "utility"]
+  },
+  {
+    "id": 100,
+    "slug": "weight-converter",
+    "title": "Weight & Mass Converter",
+    "category": "other",
+    "shortDescription": "Convert between kilograms, pounds, ounces, grams, and other weight units",
+    "popularityScore": 84,
+    "tags": ["conversion", "weight", "mass", "measurement", "utility"]
+  },
+  {
+    "id": 101,
+    "slug": "volume-converter",
+    "title": "Volume Converter",
+    "category": "other",
+    "shortDescription": "Convert between liters, gallons, cups, milliliters, and other volume units",
+    "popularityScore": 82,
+    "tags": ["conversion", "volume", "liquid", "measurement", "utility"]
+  },
+  {
+    "id": 102,
+    "slug": "area-converter",
+    "title": "Area Converter",
+    "category": "other",
+    "shortDescription": "Convert between square meters, square feet, acres, hectares, and other area units",
+    "popularityScore": 80,
+    "tags": ["conversion", "area", "measurement", "utility"]
+  },
+  {
+    "id": 103,
+    "slug": "speed-converter",
+    "title": "Speed & Velocity Converter",
+    "category": "other",
+    "shortDescription": "Convert between mph, km/h, m/s, knots, and other speed units",
+    "popularityScore": 78,
+    "tags": ["conversion", "speed", "velocity", "measurement", "utility"]
+  },
+  {
+    "id": 104,
+    "slug": "gas-mileage-calculator",
+    "title": "Gas Mileage / Fuel Efficiency Calculator",
+    "category": "other",
+    "shortDescription": "Calculate fuel efficiency, gas mileage (MPG), and fuel costs for your vehicle",
+    "popularityScore": 86,
+    "tags": ["utility", "fuel", "mileage", "car", "efficiency", "gas"]
+  },
+  {
+    "id": 105,
+    "slug": "square-footage-calculator",
+    "title": "Square Footage / Area Calculator",
+    "category": "other",
+    "shortDescription": "Calculate room area, square footage for flooring, paint, and renovation projects",
+    "popularityScore": 84,
+    "tags": ["utility", "area", "room", "renovation", "flooring", "paint"]
+  },
+  {
+    "id": 106,
+    "slug": "time-calculator",
+    "title": "Time Calculator",
+    "category": "other",
+    "shortDescription": "Add, subtract hours and minutes, calculate time differences and durations",
+    "popularityScore": 82,
+    "tags": ["utility", "time", "duration", "hours", "minutes", "calculation"]
+  },
+  {
+    "id": 107,
+    "slug": "date-calculator",
+    "title": "Date Calculator",
+    "category": "other",
+    "shortDescription": "Calculate date differences, add/subtract days, find future or past dates",
+    "popularityScore": 85,
+    "tags": ["utility", "date", "calendar", "difference", "calculation"]
+  },
+  {
+    "id": 108,
+    "slug": "bill-splitter",
+    "title": "Bill Splitter Calculator",
+    "category": "other",
+    "shortDescription": "Split restaurant bills, group expenses, and shared costs among friends",
+    "popularityScore": 83,
+    "tags": ["utility", "bill", "split", "restaurant", "group", "expenses"]
+  },
+  {
+    "id": 109,
+    "slug": "love-calculator",
+    "title": "Love Calculator / Compatibility Calculator",
+    "category": "other",
+    "shortDescription": "Fun compatibility calculator based on names - for entertainment purposes only",
+    "popularityScore": 75,
+    "tags": ["fun", "love", "compatibility", "entertainment", "novelty"]
+  },
+  {
+    "id": 110,
+    "slug": "random-number-generator",
+    "title": "Random Number Generator",
+    "category": "other",
+    "shortDescription": "Generate random numbers, passwords, and lottery picks with customizable ranges",
+    "popularityScore": 80,
+    "tags": ["utility", "random", "generator", "numbers", "password", "lottery"]
+  },
+  {
+    "id": 111,
+    "slug": "concrete-calculator",
+    "title": "Concrete / Building Material Calculator",
+    "category": "other",
+    "shortDescription": "Calculate concrete, cement, sand, and gravel needed for construction projects",
+    "popularityScore": 78,
+    "tags": ["construction", "concrete", "building", "material", "estimation"]
+  },
+  {
+    "id": 112,
+    "slug": "password-generator",
+    "title": "Password Generator",
+    "category": "other",
+    "shortDescription": "Generate secure passwords with customizable length and character sets",
+    "popularityScore": 88,
+    "tags": ["security", "password", "generator", "utility", "random"]
+  },
+  {
+    "id": 113,
+    "slug": "color-code-converter",
+    "title": "Color Code Converter",
+    "category": "other",
+    "shortDescription": "Convert between HEX, RGB, HSL, and other color formats for web design",
+    "popularityScore": 76,
+    "tags": ["design", "color", "conversion", "hex", "rgb", "web"]
+  },
+  {
+    "id": 114,
+    "slug": "gst-calculator",
+    "title": "GST / Tax Calculator",
+    "category": "other",
+    "shortDescription": "Calculate GST, VAT, and other taxes for business transactions and invoicing",
+    "popularityScore": 85,
+    "tags": ["business", "tax", "gst", "vat", "invoice", "calculation"]
+  },
+  {
+    "id": 115,
+    "slug": "invoice-calculator",
+    "title": "Invoice / Billing Calculator",
+    "category": "other",
+    "shortDescription": "Calculate invoice totals, discounts, taxes, and markup for business billing",
+    "popularityScore": 82,
+    "tags": ["business", "invoice", "billing", "markup", "discount", "pricing"]
+  },
+  {
+    "id": 116,
+    "slug": "project-time-estimator",
+    "title": "Project Time Estimator",
+    "category": "other",
+    "shortDescription": "Estimate project completion time based on tasks, resources, and complexity",
+    "popularityScore": 79,
+    "tags": ["business", "project", "time", "estimation", "planning", "management"]
+  },
+  {
+    "id": 117,
+    "slug": "break-even-calculator",
+    "title": "Break-Even Point Calculator",
+    "category": "other",
+    "shortDescription": "Calculate break-even point for business profitability and cost analysis",
+    "popularityScore": 81,
+    "tags": ["business", "break-even", "profit", "cost", "analysis", "startup"]
+  },
+  {
+    "id": 118,
+    "slug": "markup-calculator",
+    "title": "Price Markup Calculator",
+    "category": "other",
+    "shortDescription": "Calculate selling price with markup percentage for retail and wholesale",
+    "popularityScore": 77,
+    "tags": ["business", "markup", "pricing", "retail", "wholesale", "profit"]
+  },
+  {
+    "id": 119,
+    "slug": "scientific-unit-converter",
+    "title": "Scientific Unit Converter",
+    "category": "other",
+    "shortDescription": "Convert scientific units like pressure, force, energy, power, and frequency",
+    "popularityScore": 74,
+    "tags": ["scientific", "engineering", "units", "pressure", "force", "energy"]
+  },
+  {
+    "id": 120,
+    "slug": "physics-calculator",
+    "title": "Physics Formula Calculator",
+    "category": "other",
+    "shortDescription": "Calculate force, motion, energy, velocity, acceleration, and other physics formulas",
+    "popularityScore": 78,
+    "tags": ["physics", "scientific", "formula", "force", "motion", "energy", "velocity"]
+  },
+  {
+    "id": 121,
+    "slug": "material-cost-calculator",
+    "title": "Material Cost / Weight Calculator",
+    "category": "other",
+    "shortDescription": "Calculate material costs and weights for piping, metal sheets, and construction",
+    "popularityScore": 76,
+    "tags": ["engineering", "material", "cost", "weight", "construction", "piping", "metal"]
+  },
+  {
+    "id": 122,
+    "slug": "electrical-calculator",
+    "title": "Electrical Calculator",
+    "category": "other",
+    "shortDescription": "Calculate voltage, current, resistance, power, and electrical circuit values",
+    "popularityScore": 75,
+    "tags": ["electrical", "engineering", "voltage", "current", "resistance", "power", "circuit"]
+  },
+  {
+    "id": 123,
+    "slug": "fluid-mechanics-calculator",
+    "title": "Fluid Mechanics Calculator",
+    "category": "other",
+    "shortDescription": "Calculate flow rate, pressure drop, pipe sizing, and fluid dynamics",
+    "popularityScore": 72,
+    "tags": ["engineering", "fluid", "mechanics", "flow", "pressure", "pipe", "dynamics"]
+  },
+  {
+    "id": 124,
+    "slug": "heat-transfer-calculator",
+    "title": "Heat Transfer Calculator",
+    "category": "other",
+    "shortDescription": "Calculate heat transfer, thermal conductivity, and temperature distribution",
+    "popularityScore": 71,
+    "tags": ["engineering", "heat", "transfer", "thermal", "conductivity", "temperature"]
   }
 ]

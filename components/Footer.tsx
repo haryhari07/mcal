@@ -137,7 +137,7 @@ const Footer: React.FC<FooterProps> = ({ categories = [], popularCalculators = [
         </div>
 
         <div className="border-t border-neutral-700 mt-8 pt-6 text-neutral-400 text-sm">
-          <p>© {currentYear} Calculator Hub. All rights reserved.</p>
+          <p>© {currentYear} Modern Calculator. All rights reserved.</p>
         </div>
       </div>
     </footer>

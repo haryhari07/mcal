@@ -1,4 +1,4 @@
-/* Print styles for Calculator Hub */
+/* Print styles for Modern Calculator */
 
 @media print {
   /* Hide navigation elements */
@@ -54,7 +54,7 @@
 
   /* Add a footer with URL */
   main::after {
-    content: "Printed from Calculator Hub (calculatorhub.com)";
+    content: "Printed from Modern Calculator (calculatorhub.com)";
     display: block;
     text-align: center;
     font-size: 10pt;

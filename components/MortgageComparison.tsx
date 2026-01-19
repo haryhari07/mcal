@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { calculateMonthlyPayment, calculateTotalPayment, calculateTotalInterest, formatCurrency } from '../utils/mortgageCalculations';
 
 interface MortgageOption {
@@ -42,36 +42,37 @@ const MortgageComparison: React.FC = () => {
     }
   ]);
 
-  // Calculate mortgage details for all options
-  React.useEffect(() => {
-    const updatedOptions = options.map(option => {
-      const monthlyPayment = calculateMonthlyPayment(
-        option.loanAmount,
-        option.interestRate,
-        option.loanTerm
-      );
-      
-      const totalPayment = calculateTotalPayment(
-        monthlyPayment,
-        option.loanTerm
-      );
-      
-      const totalInterest = calculateTotalInterest(
-        monthlyPayment,
-        option.loanTerm,
-        option.loanAmount
-      );
+  // Calculate mortgage details for a single option
+  const calculateMortgageDetails = useCallback((option: MortgageOption): MortgageOption => {
+    const monthlyPayment = calculateMonthlyPayment(
+      option.loanAmount,
+      option.interestRate,
+      option.loanTerm
+    );
+    
+    const totalPayment = calculateTotalPayment(
+      monthlyPayment,
+      option.loanTerm
+    );
+    
+    const totalInterest = calculateTotalInterest(
+      totalPayment,
+      option.loanAmount
+    );
 
-      return {
-        ...option,
-        monthlyPayment,
-        totalPayment,
-        totalInterest
-      };
-    });
-
-    setOptions(updatedOptions);
+    return {
+      ...option,
+      monthlyPayment,
+      totalPayment,
+      totalInterest
+    };
   }, []);
+
+  // Calculate mortgage details for all options on initial load
+  React.useEffect(() => {
+    const updatedOptions = options.map(calculateMortgageDetails);
+    setOptions(updatedOptions);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Handle input changes
   const handleInputChange = (index: number, field: keyof MortgageOption, value: string) => {
@@ -100,24 +101,7 @@ const MortgageComparison: React.FC = () => {
     }
 
     // Recalculate mortgage details
-    option.monthlyPayment = calculateMonthlyPayment(
-      option.loanAmount,
-      option.interestRate,
-      option.loanTerm
-    );
-    
-    option.totalPayment = calculateTotalPayment(
-      option.monthlyPayment,
-      option.loanTerm
-    );
-    
-    option.totalInterest = calculateTotalInterest(
-      option.monthlyPayment,
-      option.loanTerm,
-      option.loanAmount
-    );
-
-    newOptions[index] = option;
+    newOptions[index] = calculateMortgageDetails(option);
     setOptions(newOptions);
   };
 
@@ -149,8 +133,7 @@ const MortgageComparison: React.FC = () => {
     );
     
     newOption.totalInterest = calculateTotalInterest(
-      newOption.monthlyPayment,
-      newOption.loanTerm,
+      newOption.totalPayment,
       newOption.loanAmount
     );
 

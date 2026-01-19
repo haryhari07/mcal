@@ -2,9 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { GetStaticProps } from 'next';
-import { FiHome, FiChevronRight, FiPrinter, FiSave, FiShare2, FiBookmark, FiDollarSign, FiCalendar, FiPercent } from 'react-icons/fi';
+import { FiPrinter, FiSave, FiShare2, FiBookmark, FiDollarSign, FiCalendar, FiPercent, FiDownload } from 'react-icons/fi';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
+import Breadcrumb from '../../components/Breadcrumb';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import SavedMortgageCalculations from '../../components/SavedMortgageCalculations';
 import MortgagePaymentChart from '../../components/MortgagePaymentChart';
@@ -16,6 +17,7 @@ import { Calculator } from '../../types';
 import calculatorsData from '../../data/calculators.json';
 import { getCategoriesWithCounts } from '../../utils/categories';
 import { getPopularCalculators } from '../../utils/search';
+import { getCalculatorBreadcrumbs } from '../../utils/navigation';
 import {
   calculateMonthlyPayment,
   calculateTotalPayment,
@@ -54,6 +56,10 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [amortizationSchedule, setAmortizationSchedule] = useState<any[]>([]);
   const [showFullSchedule, setShowFullSchedule] = useState<boolean>(false);
+  
+  // State for save modal
+  const [showSaveModal, setShowSaveModal] = useState<boolean>(false);
+  const [calculationName, setCalculationName] = useState<string>('');
 
   // Refs
   const resultRef = useRef<HTMLDivElement>(null);
@@ -122,10 +128,29 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
   };
 
   const handleSave = () => {
-    // Save calculation to localStorage
-    if (isCalculated && monthlyPayment) {
+    // Validate that calculation has been performed
+    if (!isCalculated || !monthlyPayment || !totalPayment || !totalInterest) {
+      alert('Please calculate your mortgage payment first before saving.');
+      return;
+    }
+
+    // Validate input values
+    if (loanAmount <= 0 || interestRate < 0 || loanTerm <= 0) {
+      alert('Please ensure all input values are valid before saving.');
+      return;
+    }
+
+    // Generate default name
+    const defaultName = `Mortgage ${formatCurrency(loanAmount)} at ${interestRate}%`;
+    setCalculationName(defaultName);
+    setShowSaveModal(true);
+  };
+
+  const handleSaveConfirm = () => {
+    try {
       const savedCalculation = {
         date: new Date().toISOString(),
+        name: calculationName.trim() || `Mortgage ${formatCurrency(loanAmount)} at ${interestRate}%`,
         loanAmount,
         interestRate,
         loanTerm,
@@ -139,13 +164,32 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
       
       // Get existing saved calculations or initialize empty array
       const existingSaved = localStorage.getItem('savedMortgageCalculations');
-      const savedCalculations = existingSaved ? JSON.parse(existingSaved) : [];
+      let savedCalculations = [];
+      
+      if (existingSaved) {
+        try {
+          savedCalculations = JSON.parse(existingSaved);
+        } catch (parseError) {
+          console.error('Error parsing existing saved calculations:', parseError);
+          savedCalculations = [];
+        }
+      }
+      
+      // Limit to maximum 20 saved calculations to prevent localStorage bloat
+      if (savedCalculations.length >= 20) {
+        savedCalculations = savedCalculations.slice(-19); // Keep the 19 most recent
+      }
       
       // Add new calculation and save back to localStorage
       savedCalculations.push(savedCalculation);
       localStorage.setItem('savedMortgageCalculations', JSON.stringify(savedCalculations));
       
-      alert('Calculation saved successfully!');
+      setShowSaveModal(false);
+      setCalculationName('');
+      alert('Calculation saved successfully! You can find it in the "Saved Calculations" section below.');
+    } catch (error) {
+      console.error('Error saving calculation:', error);
+      alert('Failed to save calculation. Please try again.');
     }
   };
 
@@ -164,6 +208,56 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
         .catch(() => alert('Failed to copy link'));
     }
   };
+
+  const handleExportCSV = () => {
+    if (!isCalculated || !monthlyPayment) {
+      alert('Please calculate your mortgage payment first before exporting.');
+      return;
+    }
+
+    const csvData = [
+      ['Mortgage Calculation Results'],
+      [''],
+      ['Input Parameters'],
+      ['Loan Amount', formatCurrency(loanAmount)],
+      ['Interest Rate', `${interestRate}%`],
+      ['Loan Term', `${loanTerm} years`],
+      ['Down Payment', formatCurrency(downPayment)],
+      ['Down Payment Percentage', `${downPaymentPercent}%`],
+      ['Payment Frequency', paymentFrequency],
+      [''],
+      ['Calculation Results'],
+      ['Monthly Payment', formatCurrency(monthlyPayment)],
+      ['Total Payment', formatCurrency(totalPayment || 0)],
+      ['Total Interest', formatCurrency(totalInterest || 0)],
+      [''],
+      ['Generated on', new Date().toLocaleString()]
+    ];
+
+    const csvContent = csvData.map(row => row.join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    
+    if (link.download !== undefined) {
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `mortgage-calculation-${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
+  const handleExportPDF = () => {
+    if (!isCalculated || !monthlyPayment) {
+      alert('Please calculate your mortgage payment first before exporting.');
+      return;
+    }
+    
+    // Use browser's print functionality for PDF export
+    window.print();
+  };
   
   // Load a saved calculation
   const handleLoadSavedCalculation = (calculation: any) => {
@@ -179,97 +273,86 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background">
       <Head>
-        <title>Mortgage Calculator | Calculator Hub</title>
+        <title>Mortgage Calculator | Modern Calculator</title>
         <meta name="description" content="Calculate your monthly mortgage payment, total interest, and view amortization schedule with our free mortgage calculator." />
         <meta name="keywords" content="mortgage calculator, home loan calculator, mortgage payment calculator, amortization schedule, interest rate, down payment" />
         <link rel="icon" href="/favicon.svg" />
       </Head>
 
-      <Header calculators={calculators} categories={categories} />
+      <Header calculators={calculators} />
 
-      <main className="flex-grow">
-        {/* Breadcrumb */}
-        <div className="bg-gray-100 py-2 border-b border-gray-200 print:hidden">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center text-sm text-gray-600">
-              <Link href="/" className="hover:text-primary flex items-center">
-                <FiHome className="mr-1" /> Home
-              </Link>
-              <FiChevronRight className="mx-2 text-gray-400" />
-              <Link href="/#calculators" className="hover:text-primary">
-                Calculators
-              </Link>
-              <FiChevronRight className="mx-2 text-gray-400" />
-              <span className="text-gray-800">Mortgage Calculator</span>
-            </div>
+      <main className="flex-grow pt-24 pb-16">
+        <div className="container-custom">
+          <Breadcrumb items={getCalculatorBreadcrumbs('mortgage-calculator')} />
+          
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-neutral-900 mb-4">Mortgage Calculator</h1>
+            <p className="text-lg text-neutral-600">
+              Calculate your monthly mortgage payment, total interest, and view detailed amortization schedule.
+            </p>
           </div>
-        </div>
-
-        {/* Calculator Content */}
-        <div className="container mx-auto px-4 py-8">
-          <h1 className="text-3xl font-bold mb-6">Mortgage Calculator</h1>
           
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Main Content */}
             <div className="lg:w-2/3">
               {/* Calculator Card */}
-              <div className="bg-white rounded-lg shadow-md border border-gray-200 mb-8">
+              <div className="bg-white rounded-lg shadow-md border border-neutral-200 mb-8">
                 <div className="p-6">
-                  <h2 className="text-xl font-semibold mb-4">Calculate Your Mortgage Payment</h2>
+                  <h2 className="text-xl font-semibold mb-4 text-neutral-900">Calculate Your Mortgage Payment</h2>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Loan Amount */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-neutral-700 mb-1">
                         Loan Amount ($)
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <FiDollarSign className="text-gray-500" />
+                          <FiDollarSign className="text-neutral-500" />
                         </div>
                         <input
                           type="number"
                           value={loanAmount}
                           onChange={(e) => setLoanAmount(Number(e.target.value))}
-                          className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
+                          className="block w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                     </div>
                     
                     {/* Interest Rate */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-neutral-700 mb-1">
                         Interest Rate (%)
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <FiPercent className="text-gray-500" />
+                          <FiPercent className="text-neutral-500" />
                         </div>
                         <input
                           type="number"
                           step="0.01"
                           value={interestRate}
                           onChange={(e) => setInterestRate(Number(e.target.value))}
-                          className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
+                          className="block w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                     </div>
                     
                     {/* Loan Term */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-neutral-700 mb-1">
                         Loan Term (years)
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <FiCalendar className="text-gray-500" />
+                          <FiCalendar className="text-neutral-500" />
                         </div>
                         <select
                           value={loanTerm}
                           onChange={(e) => setLoanTerm(Number(e.target.value))}
-                          className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
+                          className="block w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
                         >
                           <option value={30}>30 years</option>
                           <option value={25}>25 years</option>
@@ -283,22 +366,22 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
                     
                     {/* Down Payment */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-neutral-700 mb-1">
                         Down Payment ($)
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <FiDollarSign className="text-gray-500" />
+                          <FiDollarSign className="text-neutral-500" />
                         </div>
                         <input
                           type="number"
                           value={downPayment}
                           onChange={(e) => setDownPayment(Number(e.target.value))}
-                          className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
+                          className="block w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                       <div className="mt-2 flex items-center">
-                        <span className="text-sm text-gray-500 mr-2">{downPaymentPercent}%</span>
+                        <span className="text-sm text-neutral-500 mr-2">{downPaymentPercent}%</span>
                         <input
                           type="range"
                           min="0"
@@ -371,7 +454,7 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
                               <div className="text-sm text-gray-600 mb-1">Total Interest</div>
                               <div className="text-2xl font-bold text-primary">{formatCurrency(totalInterest || 0)}</div>
                               <div className="text-xs text-gray-500 mt-1">
-                                {((totalInterest / loanAmount) * 100).toFixed(1)}% of loan
+                                {((totalInterest || 0) / loanAmount * 100).toFixed(1)}% of loan
                               </div>
                             </div>
                           </div>
@@ -405,6 +488,18 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
                           className="flex items-center text-sm text-gray-600 hover:text-primary"
                         >
                           <FiSave className="mr-1" /> Save
+                        </button>
+                        <button 
+                          onClick={handleExportCSV}
+                          className="flex items-center text-sm text-gray-600 hover:text-primary"
+                        >
+                          <FiDownload className="mr-1" /> Export CSV
+                        </button>
+                        <button 
+                          onClick={handleExportPDF}
+                          className="flex items-center text-sm text-gray-600 hover:text-primary"
+                        >
+                          <FiPrinter className="mr-1" /> Export PDF
                         </button>
                         <button 
                           onClick={handleShare}
@@ -623,7 +718,7 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
                     
                     <div className="border border-gray-200 rounded-lg overflow-hidden">
                       <div className="bg-gray-50 p-4 border-b border-gray-200">
-                        <h3 className="font-semibold">What's the difference between fixed-rate and adjustable-rate mortgages?</h3>
+                        <h3 className="font-semibold">What&apos;s the difference between fixed-rate and adjustable-rate mortgages?</h3>
                       </div>
                       <div className="p-4">
                         <p className="text-gray-700">
@@ -638,7 +733,7 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
                       </div>
                       <div className="p-4">
                         <p className="text-gray-700">
-                          Private mortgage insurance (PMI) is a type of insurance that protects the lender if you stop making payments on your loan. It's typically required when your down payment is less than 20% of the home's purchase price. PMI can add 0.5% to 1% of the loan amount to your annual costs.
+                          Private mortgage insurance (PMI) is a type of insurance that protects the lender if you stop making payments on your loan. It&apos;s typically required when your down payment is less than 20% of the home&apos;s purchase price. PMI can add 0.5% to 1% of the loan amount to your annual costs.
                         </p>
                       </div>
                     </div>
@@ -651,51 +746,45 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
             <div className="lg:w-1/3">
               <div className="sticky top-24">
                 {/* Related Calculators */}
-                <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6">
+                <div className="bg-white rounded-lg shadow-md border border-neutral-200 p-6 mb-6">
                   <RelatedCalculators 
                     calculators={relatedCalculators} 
                     currentCalculatorId="mortgage-calculator" 
                   />
                 </div>
-                
-                {/* Tips */}
-                <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6">
-                  <h3 className="text-lg font-semibold mb-4">Mortgage Tips</h3>
-                  <ul className="space-y-3 text-gray-700">
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>Consider making bi-weekly payments instead of monthly to pay off your mortgage faster and save on interest.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>A 20% down payment helps you avoid private mortgage insurance (PMI).</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>Don't forget to budget for property taxes, homeowners insurance, and maintenance costs.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>Improving your credit score before applying can help you secure a lower interest rate.</span>
-                    </li>
-                  </ul>
-                </div>
-                
-                {/* Saved Calculations */}
-                <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6">
-                  <h3 className="text-lg font-semibold mb-4">
-                    <FiBookmark className="inline-block mr-2" />
-                    Saved Calculations
-                  </h3>
+
+                {/* Save Calculation */}
+                <div className="bg-white rounded-lg shadow-md border border-neutral-200 p-6 mb-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold">Save Calculation</h3>
+                    <button 
+                      onClick={handleSave}
+                      className="flex items-center text-sm text-primary hover:text-primary-dark"
+                      disabled={!isCalculated}
+                    >
+                      <FiBookmark className="mr-1" /> Save
+                    </button>
+                  </div>
+                  <p className="text-sm text-neutral-600 mt-2">
+                    Save your calculation to access it later. Your data is stored locally on your device.
+                  </p>
+                  
+                  {/* Saved Calculations */}
                   <SavedMortgageCalculations onLoad={handleLoadSavedCalculation} />
                 </div>
                 
+                {/* Mortgage Tips */}
+                <div className="bg-white rounded-lg shadow-md border border-neutral-200 p-6 mb-6">
+                  <h3 className="text-lg font-semibold mb-2">About Mortgages</h3>
+                  <p className="text-sm text-neutral-600">
+                    This calculator uses standard mortgage formulas to estimate your monthly payment. 
+                    Actual payments may vary based on lender requirements and additional costs.
+                  </p>
+                </div>
+                
                 {/* Ad Placeholder */}
-                <div className="bg-gray-100 p-6 border border-dashed border-gray-300 rounded-lg text-center">
-                  <p className="text-gray-500">Advertisement</p>
-                  <div className="h-60 flex items-center justify-center">
-                    <p className="text-gray-400">Ad Space</p>
-                  </div>
+                <div className="bg-neutral-100 rounded-lg p-6 border border-dashed border-neutral-300 flex items-center justify-center">
+                  <p className="text-neutral-500 text-center">Advertisement Placeholder</p>
                 </div>
               </div>
             </div>
@@ -703,23 +792,71 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({
         </div>
       </main>
 
-      <Footer categories={categories} popularCalculators={popularCalculators} />
+      <Footer 
+        categories={categories} 
+        popularCalculators={popularCalculators.map(calc => ({ 
+          title: calc.title, 
+          slug: calc.slug 
+        }))}
+      />
+
+      {/* Save Modal */}
+      {showSaveModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <h3 className="text-lg font-semibold mb-4">Save Calculation</h3>
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Calculation Name
+              </label>
+              <input
+                type="text"
+                value={calculationName}
+                onChange={(e) => setCalculationName(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                placeholder="Enter a name for this calculation"
+                maxLength={50}
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Give your calculation a memorable name (optional)
+              </p>
+            </div>
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => {
+                  setShowSaveModal(false);
+                  setCalculationName('');
+                }}
+                className="px-4 py-2 text-gray-600 border border-gray-300 rounded-md hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSaveConfirm}
+                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-dark"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 export const getStaticProps: GetStaticProps = async () => {
   // Get all calculators
-  const calculators = calculatorsData;
+  const calculators = calculatorsData as Calculator[];
   
   // Get categories with counts
-  const categories = getCategoriesWithCounts(calculatorsData);
+  const categories = getCategoriesWithCounts(calculators);
   
   // Get popular calculators
-  const popularCalculators = getPopularCalculators(calculatorsData, 5);
+  const popularCalculators = getPopularCalculators(calculators, 5);
   
   // Get related calculators (financial calculators)
-  const relatedCalculators = calculatorsData.filter(calc => 
+  const relatedCalculators = calculators.filter(calc => 
     calc.category === 'financial' || 
     calc.tags.some(tag => ['mortgage', 'loan', 'finance', 'home'].includes(tag))
   );
